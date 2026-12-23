@@ -14,3 +14,7 @@ if (args.FirstOrDefault() == "ping")
 
 // TASK CODE STARTS HERE
 // Pattern: 1) deterministic rules in code  2) AI only for judgement  3) validate  4) fallback
+
+var claims = App.Claims.ClaimsCsv.Read("claims.csv");
+Console.WriteLine($"Loaded {claims.Count} claims");
+Console.WriteLine(App.Claims.PdfText.Read(Path.Combine("documents", claims[0].Document)));
